@@ -26,15 +26,15 @@
     "test:ci": "bun test --coverage --randomize --rerun-each=5"
   },
   "devDependencies": {
-    "@types/bun": "1.4.4",
+    "@types/bun": "1.4.5",
     "oxclippy": "0.2.0",
-    "oxfmt": "0.74.0",
-    "oxlint": "1.89.0",
-    "oxlint-tsgolint": "7.0.2005",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
+    "oxlint-tsgolint": "7.0.2009",
     "typescript": "7.0.2"
   },
   "peerDependencies": {
-    "oxlint": "^1.88.0"
+    "oxlint": "^1.96.0"
   },
   "peerDependenciesMeta": {
     "oxlint": {
