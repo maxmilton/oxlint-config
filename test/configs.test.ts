@@ -58,7 +58,6 @@ describe.each(configs)("%s", (filename, config) => {
       expect(config.overrides).toBeArray();
       // oxlint-disable-next-line typescript/no-non-null-assertion
       for (const override of config.overrides!) {
-        // oxlint-disable-next-line vitest/no-conditional-in-test
         if ("rules" in override) {
           expect(override.rules).toBeObject();
           const keys = Object.keys(override.rules);
