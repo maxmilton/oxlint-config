@@ -147,6 +147,42 @@
     "import/prefer-default-export": "off",
     "jsdoc/check-tag-names": ["error", { "definedTags": ["remarks", "typeParam"], "typed": true }], // https://tsdoc.org/pages/tags/remarks/
     "jsdoc/empty-tags": "warn", // allow @private markers with comment
+    "jsdoc/no-bad-blocks": [
+      "warn",
+      {
+        "ignore": [
+          // defaults from oxlint 1.97, which `ignore` replaces
+          "ts-check",
+          "ts-expect-error",
+          "ts-ignore",
+          "ts-nocheck",
+          "license",
+          "license-end",
+          "licstart",
+          "licend",
+          "source",
+          "__PURE__",
+          "__NO_SIDE_EFFECTS__",
+          // Vite's dynamic-import directive (also an oxlint default)
+          "vite-ignore",
+          "vitest-environment",
+          // minifier annotations: terser reads all four, swc INLINE and NOINLINE, esbuild and oxc KEY
+          "__INLINE__",
+          "__NOINLINE__",
+          "__KEY__",
+          "__MANGLE_PROP__",
+          // JSX pragmas, read by Bun, esbuild, oxc, and swc
+          "jsx",
+          "jsxFrag",
+          "jsxImportSource",
+          "jsxRuntime",
+          // legal comments that minifiers keep: terser and swc all three, esbuild and oxc preserve
+          "preserve",
+          "copyright",
+          "cc_on"
+        ]
+      }
+    ],
     "node/no-process-env": "off", // can be used for build-time constants
     "oxc/no-async-await": "off",
     "oxc/no-const-enum": "off", // bun inlines at build-time
